@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حذف البيانات · ماليو Malio</title>
+  <meta name="description" content="اطلب حذف حسابك في تطبيق ماليو وجميع بياناتك المالية نهائيًا. تعرّف على ما يُحذف، وما قد نحتفظ به، والمدة الزمنية للتنفيذ.">
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    /* CSS Variables for Themes */
+    :root {
+      --font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0F9D7A;
+      --accent-hover: #0c8265;
+      --accent-light: #ecfdf5;
+      --border-color: #e2e8f0;
+      --nav-bg: rgba(255, 255, 255, 0.85);
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.04), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --scrollbar-bg: #f1f5f9;
+      --scrollbar-thumb: #cbd5e1;
+    }
+
+    .dark {
+      --bg-primary: #090d16;
+      --bg-secondary: #111827;
+      --bg-card: #1f2937;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent: #1DC8A0;
+      --accent-hover: #16a382;
+      --accent-light: rgba(29, 200, 160, 0.1);
+      --border-color: #374151;
+      --nav-bg: rgba(17, 24, 39, 0.85);
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+      --scrollbar-bg: #1f2937;
+      --scrollbar-thumb: #4b5563;
+    }
+
+    /* Core Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.8;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Layout Containers */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #0F9D7A, #1DC8A0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Modern Theme Toggle Switch */
+    .theme-toggle-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-family);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background-color: var(--bg-primary);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .theme-icon-sun {
+      display: none;
+    }
+    .dark .theme-icon-sun {
+      display: inline-block;
+    }
+    .dark .theme-icon-moon {
+      display: none;
+    }
+
+    /* Action Buttons */
+    .btn-action {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: var(--font-family);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(15, 157, 122, 0.2);
+    }
+
+    .btn-action:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container with Grid */
+    .main-wrapper {
+      max-width: 1200px;
+      margin: 110px auto 60px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      border-right: 3px solid transparent;
+    }
+
+    .nav-item-link:hover, .nav-item-link.active {
+      background-color: var(--accent-light);
+      color: var(--accent);
+      border-right-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Content Area Styles */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero Section Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(15, 157, 122, 0.08) 0%, rgba(29, 200, 160, 0.05) 100%);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .hero-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Policy Card Section */
+    .policy-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      scroll-margin-top: 100px; /* Offset for smooth scroll under fixed header */
+    }
+
+    .policy-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card-icon-wrapper {
+      width: 46px;
+      height: 46px;
+      background-color: var(--accent-light);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .card-icon-wrapper svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-content {
+      color: var(--text-secondary);
+      font-size: 15px;
+      text-align: justify;
+    }
+
+    .card-content p {
+      margin-bottom: 14px;
+    }
+
+    .card-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Lists inside content */
+    .styled-list {
+      list-style: none;
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .styled-list-item {
+      position: relative;
+      padding-right: 24px;
+    }
+
+    .styled-list-item::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .styled-list-item strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Highlights & Info Box */
+    .info-box {
+      background-color: var(--accent-light);
+      border-right: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 4px var(--radius-sm) var(--radius-sm) 4px;
+      margin: 20px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .info-box strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    /* Footer Styles */
+    .app-footer {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 40px 24px;
+      text-align: center;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 44px;
+      height: 44px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      border: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-3px);
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Mobile Responsive Customizations */
+    @media (max-width: 992px) {
+      .main-wrapper {
+        grid-template-columns: 1fr;
+        margin-top: 90px;
+        gap: 30px;
+      }
+
+      .sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+        overflow-x: auto;
+        padding: 16px;
+      }
+
+      .sidebar-title {
+        display: none;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        gap: 10px;
+        white-space: nowrap;
+        padding-bottom: 4px;
+      }
+
+      .nav-item-link {
+        padding: 8px 14px;
+        border-right: none;
+        border-bottom: 3px solid transparent;
+      }
+
+      .nav-item-link:hover, .nav-item-link.active {
+        border-right-color: transparent;
+        border-bottom-color: var(--accent);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .app-header {
+        padding: 0 16px;
+      }
+      .logo-text {
+        font-size: 20px;
+      }
+      .logo-img {
+        width: 32px;
+        height: 32px;
+      }
+      .hero-banner {
+        padding: 24px 16px;
+      }
+      .hero-title {
+        font-size: 24px;
+      }
+      .policy-card {
+        padding: 20px;
+      }
+      .card-title {
+        font-size: 18px;
+      }
+      .theme-text {
+        display: none; /* Hide text on small screens, keep only icon */
+      }
+      .btn-action span {
+        display: none; /* Hide text of print button on very small screens */
+      }
+      .btn-action {
+        padding: 8px 12px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt;
+      }
+
+      .app-header, .sidebar, .app-footer, .back-to-top, .theme-toggle-btn, .btn-action, .hero-meta span:last-child {
+        display: none !important;
+      }
+
+      .main-wrapper {
+        grid-template-columns: 1fr !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .policy-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 30px !important;
+        page-break-inside: avoid;
+      }
+
+      .hero-banner {
+        border: none !important;
+        background: none !important;
+        padding: 20px 0 !important;
+        margin-bottom: 20px !important;
+      }
+
+      .hero-title {
+        font-size: 24pt !important;
+      }
+
+      .card-title {
+        font-size: 16pt !important;
+      }
+
+      .card-icon-wrapper {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <style>
+    /* ---- Deletion request form ---- */
+    .form-field { margin-bottom: 18px; }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      font-family: var(--font-family);
+      font-size: 15px;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input::placeholder { color: var(--text-muted); }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .form-textarea { resize: vertical; min-height: 88px; }
+
+    .form-error {
+      display: none;
+      font-size: 13px;
+      color: #dc2626;
+      margin-top: 6px;
+    }
+
+    .form-field.invalid .form-input { border-color: #dc2626; }
+    .form-field.invalid .form-error { display: block; }
+    .form-check.invalid + .form-error { display: block; }
+
+    .dark .form-error { color: #f87171; }
+
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-check.invalid { border-color: #dc2626; }
+
+    .form-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 18px;
+      font-family: var(--font-family);
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #dc2626;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-danger:hover { background-color: #b91c1c; }
+    .btn-danger:active { transform: scale(0.99); }
+
+    .btn-danger:focus-visible {
+      outline: 2px solid #dc2626;
+      outline-offset: 2px;
+    }
+
+    .form-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .fallback-box {
+      margin-top: 18px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .fallback-pre {
+      font-family: var(--font-family);
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text-primary);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    @media print {
+      .btn-danger, .fallback-box { display: none !important; }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- App Fixed Header -->
+  <header class="app-header">
+    <a href="/" class="logo-container">
+      <img src="./malio-logo.png" alt="Malio Logo" class="logo-img">
+      <span class="logo-text">malio</span>
+    </a>
+    <div class="header-actions">
+      <button class="btn-action" onclick="window.print()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        <span>طباعة</span>
+      </button>
+      <button class="theme-toggle-btn" id="themeToggleBtn">
+        <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <span class="theme-text" id="themeToggleText">المظهر الداكن</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+
+    <aside class="sidebar">
+      <h3 class="sidebar-title">أقسام الصفحة</h3>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="#how" class="nav-item-link active">كيف تحذفون بياناتكم</a></li>
+          <li><a href="#deleted" class="nav-item-link">ما الذي يُحذف</a></li>
+          <li><a href="#retained" class="nav-item-link">ما نحتفظ به</a></li>
+          <li><a href="#timeline" class="nav-item-link">المدة الزمنية</a></li>
+          <li><a href="#form" class="nav-item-link">حساب سحابي قديم</a></li>
+          <li><a href="#contact" class="nav-item-link">اتصل بنا</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content-area">
+
+      <section class="hero-banner">
+        <h1 class="hero-title">حذف الحساب والبيانات</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 12px; max-width: 640px; margin-left: auto; margin-right: auto; font-size: 15px;">
+          ماليو يحفظ بياناتكم على جهازكم فقط ودون حساب. توضح هذه الصفحة كيف تحذفونها، وكيف تطلبون حذف حساب سحابي قديم إن كان لديكم من الإصدارات السابقة.
+        </p>
+        <div class="hero-meta">
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            تاريخ التحديث: نوفمبر 2026
+          </span>
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            تطبيق ماليو · com.malio.app
+          </span>
+        </div>
+      </section>
+
+      <!-- Section 1 -->
+      <section id="how" class="policy-card">
+        <div class="card-header">
+          <div class="card-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </div>
+          <h2 class="card-title">1. كيف تحذفون بياناتكم</h2>
+        </div>
+        <div class="card-content">
+          <p>
+            ماليو لا يتطلب حساباً، وبياناتكم موجودة على جهازكم فقط. لذلك تحذفونها بأنفسكم وفوراً:
+          </p>
+          <ul class="styled-list">
+            <li class="styled-list-item"><strong>من إعدادات أندرويد:</strong> الإعدادات ثم التطبيقات ثم ماليو ثم التخزين ثم <strong>مسح البيانات</strong>. هذا يحذف كل بيانات التطبيق ويبقي التطبيق مثبّتاً.</li>
+            <li class="styled-list-item"><strong>أو بحذف التطبيق:</strong> إلغاء تثبيت ماليو يحذف بياناته من الجهاز.</li>
+          </ul>
+          <div class="info-box">
+            <strong>لا حاجة لأي طلب</strong>
+            لا نحتفظ بنسخة من بياناتكم، فلا يوجد شيء لدينا لنحذفه. الحذف على جهازكم نهائي ولا يمكننا استرجاعه، فصدّروا نسخة احتياطية قبل ذلك إن أردتم الاحتفاظ بها.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="deleted" class="policy-card">
+        <div class="card-header">
+          <div class="card-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <h2 class="card-title">2. ما الذي يُحذف</h2>
+        </div>
+        <div class="card-content">
+          <p>
+            عند مسح بيانات التطبيق أو حذفه يُحذف نهائياً من جهازكم:
+          </p>
+          <ul class="styled-list">
+            <li class="styled-list-item">الحسابات والمعاملات والتصنيفات والميزانيات.</li>
+            <li class="styled-list-item">الديون والدفعات وأطرافها.</li>
+            <li class="styled-list-item">الأهداف والمشاريع والعملاء وأسعار الصرف.</li>
+            <li class="styled-list-item">التفضيلات وإعدادات قفل التطبيق والتنبيهات.</li>
+          </ul>
+          <p>
+            <strong>ملفات النسخ الاحتياطي (.malio) وكشوف PDF التي صدّرتموها</strong> تبقى في المكان الذي حفظتموها فيه، ولا نملك الوصول إليها. احذفوها بأنفسكم إن أردتم.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="retained" class="policy-card">
+        <div class="card-header">
+          <div class="card-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <h2 class="card-title">3. ما الذي نحتفظ به</h2>
+        </div>
+        <div class="card-content">
+          <p>
+            <strong>لا شيء</strong> من بيانات الإصدار الحالي. التطبيق لا يرسل بياناتكم المالية إلينا.
+          </p>
+          <p>
+            <strong>استثناء للمستخدمين السابقين:</strong> بعض الإصدارات القديمة من ماليو كانت تحفظ البيانات في حساب سحابي. إن كان لديكم حساب قديم، فقد تبقى نسخة من بياناته السابقة على الخادم السحابي إلى أن تطلبوا حذفها، وهذا ما يغطيه النموذج أدناه. راجعوا أيضاً <a href="./privacy.html" style="color: var(--accent); font-weight: 600;">سياسة الخصوصية</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="timeline" class="policy-card">
+        <div class="card-header">
+          <div class="card-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          </div>
+          <h2 class="card-title">4. المدة الزمنية</h2>
+        </div>
+        <div class="card-content">
+          <ul class="styled-list">
+            <li class="styled-list-item"><strong>على جهازكم:</strong> فوري عند مسح البيانات أو حذف التطبيق.</li>
+            <li class="styled-list-item"><strong>حساب سحابي قديم (إن وُجد):</strong> نرد على الطلب خلال 7 أيام عمل، وننفّذ الحذف النهائي بعد التحقق من هويتكم، ثم نؤكد لكم بالبريد.</li>
+          </ul>
+          <p>
+            يمكنكم التراجع عن طلب حذف الحساب القديم بمراسلتنا <strong>قبل</strong> وصول تأكيد التنفيذ النهائي.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 5: Form -->
+      <section id="form" class="policy-card">
+        <div class="card-header">
+          <div class="card-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <h2 class="card-title">5. طلب حذف حساب سحابي قديم</h2>
+        </div>
+        <div class="card-content">
+          <p>
+            هذا النموذج لمن كان لديه حساب في إصدار سابق من ماليو. املأ الحقول التالية ثم اضغط الزر. سيفتح تطبيق البريد لديك برسالة جاهزة موجّهة إلى <strong>support@malio.app</strong> — تأكد من إرسالها من بريدك المسجّل في التطبيق.
+          </p>
+
+          <form id="deleteForm" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="emailInput">البريد الإلكتروني المسجّل في حسابك <span style="color:#dc2626">*</span></label>
+              <input class="form-input" type="email" id="emailInput" name="email" placeholder="you@example.com" dir="ltr" required>
+              <p class="form-error" id="emailError">الرجاء إدخال بريد إلكتروني صحيح.</p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="nameInput">الاسم المسجّل <span style="color: var(--text-muted); font-weight: 400;">(اختياري)</span></label>
+              <input class="form-input" type="text" id="nameInput" name="name" placeholder="اسمك كما يظهر في التطبيق">
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reasonInput">سبب الحذف <span style="color: var(--text-muted); font-weight: 400;">(اختياري — يساعدنا على التحسين)</span></label>
+              <textarea class="form-input form-textarea" id="reasonInput" name="reason" rows="3" placeholder="لست مضطرًا لذكر سبب."></textarea>
+            </div>
+
+            <label class="form-check" for="confirmInput">
+              <input type="checkbox" id="confirmInput" required>
+              <span>أفهم أن حذف حسابي وبياناتي المالية <strong>نهائي وغير قابل للتراجع</strong>، وأنه لا يمكن استرجاعها بعد التنفيذ.</span>
+            </label>
+            <p class="form-error" id="confirmError">يجب تأكيد فهمك لطبيعة الحذف النهائي قبل المتابعة.</p>
+
+            <button type="submit" class="btn-danger" id="submitBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>إرسال طلب حذف الحساب</span>
+            </button>
+
+            <p class="form-note" id="formNote">
+              لا يُرسل هذا النموذج أي بيانات إلى خوادمنا. يقتصر عمله على فتح تطبيق البريد لديك برسالة معبّأة مسبقًا، وتبقى أنت المتحكم بإرسالها.
+            </p>
+
+            <div class="fallback-box" id="fallbackBox" hidden>
+              <strong>لم يفتح تطبيق البريد؟</strong>
+              <p style="margin: 8px 0 10px;">انسخ الرسالة التالية وأرسلها يدويًا إلى <strong dir="ltr">support@malio.app</strong>:</p>
+              <pre class="fallback-pre" id="fallbackText"></pre>
+              <button type="button" class="btn-action" id="copyBtn" style="margin-top: 10px;">نسخ النص</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="contact" class="policy-card">
+        <div class="card-header">
+          <div class="card-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <h2 class="card-title">6. اتصل بنا</h2>
+        </div>
+        <div class="card-content">
+          <p>
+            لأي استفسار حول حذف حسابك أو خصوصية بياناتك، راسلنا على
+            <a href="mailto:support@malio.app" style="color: var(--accent); font-weight: 600;" dir="ltr">support@malio.app</a>.
+          </p>
+          <p>
+            نلتزم بالرد على كل الطلبات المتعلقة بالبيانات خلال <strong>7 أيام عمل</strong> كحد أقصى.
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="logo-container" style="justify-content: center; width: 100%;">
+        <img src="./malio-logo.png" alt="Malio Logo" class="logo-img">
+        <span class="logo-text">malio</span>
+      </div>
+      <p class="footer-text">تطبيق ماليو · إدارة مالية محلية على جهازك، بدون حساب.</p>
+      <div class="footer-links">
+        <a href="./" class="footer-link">الرئيسية</a>
+        <a href="./privacy.html" class="footer-link">سياسة الخصوصية</a>
+        <a href="mailto:support@malio.app" class="footer-link">الدعم الفني</a>
+      </div>
+      <p class="footer-text" style="font-size: 12px; margin-top: 10px;">جميع الحقوق محفوظة © <span id="currentYear">2026</span> تطبيق ماليو.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTopBtn" aria-label="الرجوع إلى أعلى الصفحة">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+  </button>
+
+
+  <script>
+    // ---- Theme toggle (same behaviour and storage key as privacy.html) ----
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeToggleText = document.getElementById('themeToggleText');
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+      document.documentElement.classList.add('dark');
+      themeToggleText.textContent = 'المظهر الفاتح';
+    } else {
+      document.documentElement.classList.remove('dark');
+      themeToggleText.textContent = 'المظهر الداكن';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        themeToggleText.textContent = 'المظهر الداكن';
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggleText.textContent = 'المظهر الفاتح';
+      }
+    });
+
+    // ---- Back to top ----
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('visible', window.scrollY > 300);
+    });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ---- Active nav highlighting ----
+    const sections = document.querySelectorAll('section.policy-card');
+    const navLinks = document.querySelectorAll('.nav-item-link');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { root: null, rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+    sections.forEach(section => observer.observe(section));
+
+    // ---- Deletion request form ----
+    const SUPPORT_EMAIL = 'support@malio.app';
+    const form = document.getElementById('deleteForm');
+    const emailInput = document.getElementById('emailInput');
+    const nameInput = document.getElementById('nameInput');
+    const reasonInput = document.getElementById('reasonInput');
+    const confirmInput = document.getElementById('confirmInput');
+    const fallbackBox = document.getElementById('fallbackBox');
+    const fallbackText = document.getElementById('fallbackText');
+    const copyBtn = document.getElementById('copyBtn');
+
+    // Deliberately permissive: the real verification is that the mail must
+    // arrive from the registered address, not that it matches a clever regex.
+    const emailLooksValid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+
+    const buildBody = () => {
+      const lines = [
+        'أرغب في حذف حسابي في تطبيق ماليو (Malio) وجميع البيانات المرتبطة به حذفًا نهائيًا.',
+        '',
+        'البريد الإلكتروني المسجّل: ' + emailInput.value.trim(),
+      ];
+      if (nameInput.value.trim()) lines.push('الاسم المسجّل: ' + nameInput.value.trim());
+      if (reasonInput.value.trim()) lines.push('سبب الحذف: ' + reasonInput.value.trim());
+      lines.push(
+        '',
+        'أقر بأنني أفهم أن هذا الإجراء نهائي وغير قابل للتراجع، وأن بياناتي المالية لا يمكن استرجاعها بعد التنفيذ.',
+        '',
+        'تاريخ الطلب: ' + new Date().toLocaleDateString('ar-EG'),
+        'معرّف التطبيق: com.malio.app'
+      );
+      return lines.join('\n');
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const emailField = emailInput.closest('.form-field');
+      const emailOk = emailLooksValid(emailInput.value);
+      emailField.classList.toggle('invalid', !emailOk);
+
+      const confirmLabel = confirmInput.closest('.form-check');
+      confirmLabel.classList.toggle('invalid', !confirmInput.checked);
+
+      if (!emailOk) { emailInput.focus(); return; }
+      if (!confirmInput.checked) { confirmInput.focus(); return; }
+
+      const subject = 'طلب حذف حساب - تطبيق ماليو';
+      const body = buildBody();
+
+      fallbackText.textContent = 'إلى: ' + SUPPORT_EMAIL + '\nالموضوع: ' + subject + '\n\n' + body;
+      fallbackBox.hidden = false;
+
+      window.location.href = 'mailto:' + SUPPORT_EMAIL +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    });
+
+    emailInput.addEventListener('input', () => {
+      if (emailLooksValid(emailInput.value)) emailInput.closest('.form-field').classList.remove('invalid');
+    });
+    confirmInput.addEventListener('change', () => {
+      if (confirmInput.checked) confirmInput.closest('.form-check').classList.remove('invalid');
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const label = copyBtn.textContent;
+      try {
+        await navigator.clipboard.writeText(fallbackText.textContent);
+        copyBtn.textContent = 'تم النسخ ✓';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(fallbackText);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        copyBtn.textContent = 'حدّد النص وانسخه يدويًا';
+      }
+      setTimeout(() => { copyBtn.textContent = label; }, 2500);
+    });
+  </script>
+
+</body>
+</html>

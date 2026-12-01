@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="105 100 860 860" fill="none">
+  <defs>
+    <linearGradient id="fr" x1="130" y1="120" x2="940" y2="945" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a14c9"/><stop offset="0.5" stop-color="#32089a"/><stop offset="1" stop-color="#3b0fb0"/>
+    </linearGradient>
+    <linearGradient id="rb" x1="250" y1="340" x2="830" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9c8ff"/><stop offset="0.45" stop-color="#a66bff"/><stop offset="1" stop-color="#d79bff"/>
+    </linearGradient>
+    <linearGradient id="ls" x1="260" y1="360" x2="330" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e2d4ff" stop-opacity="0.9"/><stop offset="1" stop-color="#6a3cff"/>
+    </linearGradient>
+    <linearGradient id="pk" x1="560" y1="480" x2="800" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e1b0ff" stop-opacity="0"/><stop offset="1" stop-color="#ffa9f2"/>
+    </linearGradient>
+    <linearGradient id="fd" x1="740" y1="440" x2="820" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a1bff"/><stop offset="1" stop-color="#d28cff"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" fill="url(#fr)" d="M360 118H710C860 118 943 200 943 350V714C943 864 860 946 710 946H360C210 946 127 864 127 714V350C127 200 210 118 360 118ZM360 167C238 167 178 228 178 345V719C178 836 238 895 360 895H710C832 895 891 836 891 719V345C891 228 832 167 710 167Z"/>
+  <rect x="178" y="167" width="713" height="728" rx="180" fill="#fcf9ff"/>
+  <path id="m" fill="url(#rb)" d="M245 405C245 360 280 330 320 330C355 330 380 355 405 382L480 465C505 490 525 487 548 487C570 487 590 470 610 448L685 368C710 342 735 332 760 332C800 332 827 362 827 405L827 715C827 755 800 780 768 780C735 780 708 755 708 715L708 505C708 492 693 490 685 498L640 545C610 575 580 595 545 595C505 595 470 575 440 543L395 495C385 484 375 474 366 478C362 482 362 490 362 500L362 715C362 755 335 780 302 780C270 780 245 755 245 715Z"/>
+  <path fill="url(#ls)" d="M245 405C245 360 280 330 320 330C355 330 380 355 405 382L440 420L395 495C385 484 375 474 366 478C362 482 362 490 362 500L362 715C362 755 335 780 302 780C270 780 245 755 245 715Z"/>
+  <path fill="url(#pk)" d="M610 448L685 368C710 342 735 332 760 332C800 332 827 362 827 405L827 445C800 425 760 428 725 458L685 498L640 545Z"/>
+  <path fill="url(#fd)" d="M685 498C720 455 775 420 827 445L827 715C827 755 800 780 768 780C735 780 708 755 708 715L708 505C708 492 693 490 685 498Z"/>
+  <path fill="#5a22e8" opacity="0.9" d="M372 480C420 525 490 540 545 527C582 517 606 492 622 468C600 484 575 489 548 489C505 489 455 470 425 442C410 462 390 476 372 480Z"/>
+</svg>
