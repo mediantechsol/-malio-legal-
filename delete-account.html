@@ -15,44 +15,44 @@
     /* CSS Variables for Themes */
     :root {
       --font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      --bg-primary: #f8fafc;
+      --bg-primary: #F5F3FF;
       --bg-secondary: #ffffff;
       --bg-card: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #0F9D7A;
-      --accent-hover: #0c8265;
-      --accent-light: #ecfdf5;
-      --border-color: #e2e8f0;
-      --nav-bg: rgba(255, 255, 255, 0.85);
+      --text-primary: #2B0743;
+      --text-secondary: #5B4B70;
+      --text-muted: #75688A;
+      --accent: #9333EA;
+      --accent-hover: #7E22CE;
+      --accent-light: #F3E8FF;
+      --border-color: #E4D9F5;
+      --nav-bg: rgba(250, 248, 255, 0.88);
       --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
       --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.04), 0 4px 6px -4px rgb(0 0 0 / 0.04);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 18px;
-      --scrollbar-bg: #f1f5f9;
-      --scrollbar-thumb: #cbd5e1;
+      --scrollbar-bg: #EDE9FE;
+      --scrollbar-thumb: #C9B8E6;
     }
 
     .dark {
-      --bg-primary: #090d16;
-      --bg-secondary: #111827;
-      --bg-card: #1f2937;
-      --text-primary: #f9fafb;
-      --text-secondary: #d1d5db;
-      --text-muted: #9ca3af;
-      --accent: #1DC8A0;
-      --accent-hover: #16a382;
-      --accent-light: rgba(29, 200, 160, 0.1);
-      --border-color: #374151;
-      --nav-bg: rgba(17, 24, 39, 0.85);
+      --bg-primary: #14061D;
+      --bg-secondary: #241133;
+      --bg-card: #311244;
+      --text-primary: #F5EEFC;
+      --text-secondary: #D8C9E8;
+      --text-muted: #A394B8;
+      --accent: #C084FC;
+      --accent-hover: #A855F7;
+      --accent-light: rgba(192, 132, 252, 0.14);
+      --border-color: #3B1D54;
+      --nav-bg: rgba(20, 6, 29, 0.88);
       --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
       --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
-      --scrollbar-bg: #1f2937;
-      --scrollbar-thumb: #4b5563;
+      --scrollbar-bg: #311244;
+      --scrollbar-thumb: #5A3A78;
     }
 
     /* Core Reset & Base Styles */
@@ -126,10 +126,12 @@
       font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #0F9D7A, #1DC8A0);
+      background: linear-gradient(135deg, #581C87, #9333EA);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
+    .dark .logo-text { background: linear-gradient(135deg, #C084FC, #9333EA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
     .header-actions {
       display: flex;
@@ -186,8 +188,10 @@
       align-items: center;
       gap: 8px;
       transition: all 0.2s ease;
-      box-shadow: 0 2px 4px rgba(15, 157, 122, 0.2);
+      box-shadow: 0 2px 4px rgba(147, 51, 234, 0.28);
     }
+
+    .dark .btn-action { color: #2B0743; }
 
     .btn-action:hover {
       background-color: var(--accent-hover);
@@ -262,7 +266,7 @@
 
     /* Hero Section Banner */
     .hero-banner {
-      background: linear-gradient(135deg, rgba(15, 157, 122, 0.08) 0%, rgba(29, 200, 160, 0.05) 100%);
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.10) 0%, rgba(147, 51, 234, 0.06) 100%);
       border: 1px dashed var(--accent);
       border-radius: var(--radius-lg);
       padding: 40px;
